@@ -69,10 +69,16 @@ export function WidgetGrid() {
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
       <SortableContext items={visible.map((w) => w.id)} strategy={rectSortingStrategy}>
-        <div
-          className="grid gap-4"
-          style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}
-        >
+        {/*
+         * Responsive grid:
+         *   mobile  (<md): 1 column
+         *   tablet  (md):  2 columns
+         *   desktop (lg+): 3 columns
+         *
+         * CSS custom property --cols lets WidgetSlot use gridColumn span
+         * without overflowing on small screens.
+         */}
+        <div className="grid gap-3 md:gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((w) => (
             <WidgetSlot key={w.id} config={w}>
               <ErrorBoundary name={w.id}>

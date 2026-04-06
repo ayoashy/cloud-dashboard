@@ -23,7 +23,7 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-4 md:space-y-6 max-w-2xl">
       <div>
         <h1 className="text-lg font-semibold text-gray-100">Settings</h1>
         <p className="text-xs text-muted mt-0.5">Configure your dashboard experience</p>
@@ -56,7 +56,8 @@ export function SettingsPage() {
                 />
               </button>
               <span className="text-sm text-gray-200 flex-1">{w.title}</span>
-              <div className="flex gap-1">
+              {/* Span options — only meaningful on md+ where grid has 2–3 cols */}
+              <div className="hidden md:flex gap-1">
                 {SPAN_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}

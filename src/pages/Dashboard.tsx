@@ -7,7 +7,7 @@ export function Dashboard() {
   const visibleCount = widgets.filter((w) => w.visible).length
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 md:space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-gray-100">Overview</h1>

@@ -38,7 +38,7 @@ export function AlertRow({ alert, compact = false }: { alert: Alert; compact?: b
         onClick={() => toggleMute({ id: alert.id, muted: !alert.muted })}
         disabled={isPending}
         title={alert.muted ? 'Unmute alert' : 'Mute alert'}
-        className={`flex-shrink-0 mt-0.5 px-2 py-1 rounded text-xs font-medium border transition-colors disabled:opacity-50 ${
+        className={`flex-shrink-0 mt-0.5 min-w-[44px] min-h-[36px] px-2 py-1 rounded text-xs font-medium border transition-colors disabled:opacity-50 ${
           alert.muted
             ? 'border-surface-border text-gray-400 hover:text-gray-100 hover:border-gray-500'
             : 'border-surface-border text-gray-400 hover:text-critical hover:border-critical/50'
